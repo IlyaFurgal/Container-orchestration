@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  clickhouse01:
+    image: clickhouse/clickhouse-server:23.8
+    container_name: clickhouse01
+    hostname: clickhouse01
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./config/clickhouse01:/etc/clickhouse-server/config.d
+    networks:
+      - ch-network
+
+  clickhouse02:
+    image: clickhouse/clickhouse-server:23.8
+    container_name: clickhouse02
+    hostname: clickhouse02
+    volumes:
+      - ./config/clickhouse02:/etc/clickhouse-server/config.d
+    networks:
+      - ch-network
+
+  clickhouse03:
+    image: clickhouse/clickhouse-server:23.8
+    container_name: clickhouse03
+    hostname: clickhouse03
+    volumes:
+      - ./config/clickhouse03:/etc/clickhouse-server/config.d
+    networks:
+      - ch-network
+
+  clickhouse04:
+    image: clickhouse/clickhouse-server:23.8
+    container_name: clickhouse04
+    hostname: clickhouse04
+    volumes:
+      - ./config/clickhouse04:/etc/clickhouse-server/config.d
+    networks:
+      - ch-network
+
+networks:
+  ch-network:
+    driver: bridge

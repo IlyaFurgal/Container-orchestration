@@ -1,0 +1,18 @@
+<clickhouse>
+    <remote_servers>
+        <company_cluster>
+            <shard>
+                <replica><host>clickhouse01</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <replica><host>clickhouse02</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <replica><host>clickhouse03</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <replica><host>clickhouse04</host><port>9000</port></replica>
+            </shard>
+        </company_cluster>
+    </remote_servers>
+</clickhouse>
